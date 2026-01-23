@@ -1,5 +1,4 @@
 const Category = require("../models/category.model");
-
 exports.findAll = (req, res) => {
   Category.getAll((err, data) => {
     if (err)
@@ -11,7 +10,6 @@ exports.findAll = (req, res) => {
       res.send(data);
   });
 };
-
 exports.create = (req, res) => {
   if (!req.body.cat_name) {
     res.status(400).send({
@@ -19,12 +17,10 @@ exports.create = (req, res) => {
     });
     return;
   }
-
   const category = new Category({
     cat_name: req.body.cat_name,
     is_deleted: false
   });
-
   Category.create(category, (err, data) => {
     if (err)
       res.status(500).send({
@@ -35,7 +31,6 @@ exports.create = (req, res) => {
       res.send(data);
   });
 };
-
 exports.update = (req, res) => {
   if (!req.body.cat_name) {
     res.status(400).send({
@@ -43,12 +38,10 @@ exports.update = (req, res) => {
     });
     return;
   }
-
   const category = new Category({
     cat_name: req.body.cat_name,
     is_deleted: req.body.is_deleted || false
   });
-
   Category.updateById(req.params.id, category, (err, data) => {
     if (err) {
       if (err.kind === "not_found") {
@@ -64,7 +57,6 @@ exports.update = (req, res) => {
       res.send(data);
   });
 };
-
 exports.delete = (req, res) => {
   Category.remove(req.params.id, (err, data) => {
     if (err) {
@@ -81,5 +73,4 @@ exports.delete = (req, res) => {
       res.send({ message: "Category was deleted successfully!" });
   });
 };
-
 module.exports = exports;

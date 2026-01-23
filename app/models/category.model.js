@@ -1,17 +1,14 @@
 const sql = require("./db");
-
 const Category = function (category) {
   this.cat_name = category.cat_name;
   this.is_deleted = category.is_deleted;
 };
-
 Category.getAll = (callback) => {
   sql.query(
     "SELECT * FROM category WHERE is_deleted = false",
     callback
   );
 };
-
 Category.create = (newCategory, callback) => {
   sql.query(
     "INSERT INTO category SET ?",
@@ -19,7 +16,6 @@ Category.create = (newCategory, callback) => {
     callback
   );
 };
-
 Category.findById = (id, callback) => {
   sql.query(
     "SELECT * FROM category WHERE id = ? AND is_deleted = false",
@@ -27,7 +23,6 @@ Category.findById = (id, callback) => {
     callback
   );
 };
-
 Category.updateById = (id, category, callback) => {
   sql.query(
     "UPDATE category SET cat_name = ?, is_deleted = ? WHERE id = ?",

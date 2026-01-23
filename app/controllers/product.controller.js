@@ -1,5 +1,4 @@
 const Product = require("../models/product.model");
-
 exports.findAll = (req, res) => {
     Product.getAll ((err, data) => {
         if (err)
@@ -27,13 +26,11 @@ Product.create(newProduct, (error, data) => {
     }
 });
 };
-
 exports.update = (req, res) => {
     if (!req.body) {
         res.status(400).send({ message: "data to update be empty!" });
         return;
     }
-
 Product.updateByID(req.params.id, req.body, (error,data) => {
     if (error) {
         if (error.kind === "not_found") {
@@ -46,7 +43,6 @@ Product.updateByID(req.params.id, req.body, (error,data) => {
     }
     });
 };
-
 exports.delete = (req, res) => {
     Product.remove(req.params.id, (error, data) => {
         if (error) {
@@ -60,4 +56,3 @@ exports.delete = (req, res) => {
         }
     });
 };
-

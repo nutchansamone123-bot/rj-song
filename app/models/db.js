@@ -1,13 +1,12 @@
 const mysql = require("mysql");;
+require("dotenv").config()
 const dbConfig = require("../config/db.config");
-
 const connection = mysql.createConnection({
-    host: dbConfig.HOST,
-    user: dbConfig.USER,
-    password: dbConfig.PASSWORD,
-    database: dbConfig.DB
+   host: process.env.HOST,
+   user: process.env.USER,
+   password: process.env.PASSWORD,
+   database: process.env.DB
 });
-
 connection.connect(error => {
     if (error) throw error;
     console.log("Successfully connected to the database.");
